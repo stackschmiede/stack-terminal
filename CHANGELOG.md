@@ -8,6 +8,9 @@ Alle relevanten Änderungen werden hier dokumentiert. Format orientiert sich an 
 - **Release-Workflow auf Node 24** — GitHub stellt Actions mit Node 20 ein. `actions/checkout` v4 → v7, `softprops/action-gh-release` v2 → v3, `Minionguyjpro/Inno-Setup-Action` v1.2.5 → v1.2.9. Der Installer wird weiter mit Inno Setup 6 gebaut
 - **Actions auf Commit-Hash gepinnt** — der Release-Job darf ins Repo schreiben; ein verschobener Tag einer Action hätte fremden Code mit diesem Recht laufen lassen. Alle drei Actions stehen jetzt auf dem vollen Commit-Hash, die Version als Kommentar daneben
 
+### Added
+- **Dependabot für die Actions** — `.github/dependabot.yml` schlägt einmal im Monat neue Action-Versionen als Pull Request vor (Hash und Versions-Kommentar zusammen), gesammelt in einem PR. Neue Versionen erst ab 7 Tagen nach Erscheinen. Inno-Setup-Action kommt als eigener PR, weil sie ab v1.3.0 mit Inno Setup 7 baut
+
 ## [0.5.2] — 2026-12-17
 
 ### Fixed

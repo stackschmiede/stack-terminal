@@ -1,0 +1,21 @@
+# Dependabot hält die Actions in .github/workflows aktuell. Sie sind auf
+# Commit-Hash gepinnt, Dependabot ändert Hash und Versions-Kommentar zusammen.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # Neue Versionen erst nach 7 Tagen vorschlagen: Ein kompromittiertes Release
+    # fällt meist in den ersten Tagen auf. Gilt nicht für Sicherheitsupdates.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]
+        # Eigener PR: ab v1.3.0 baut die Action mit Inno Setup 7 statt 6.
+        # Bewusst kein `ignore` (würde auch Sicherheitsupdates sperren).
+        # PR schließen = diese Version nicht mehr vorschlagen.
+        exclude-patterns: ["Minionguyjpro/Inno-Setup-Action"]
