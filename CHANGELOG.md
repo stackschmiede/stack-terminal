@@ -7,9 +7,14 @@ Alle relevanten Änderungen werden hier dokumentiert. Format orientiert sich an 
 ### Changed
 - **Release-Workflow auf Node 24** — GitHub stellt Actions mit Node 20 ein. `actions/checkout` v4 → v7, `softprops/action-gh-release` v2 → v3, `Minionguyjpro/Inno-Setup-Action` v1.2.5 → v1.2.9. Der Installer wird weiter mit Inno Setup 6 gebaut
 - **Actions auf Commit-Hash gepinnt** — der Release-Job darf ins Repo schreiben; ein verschobener Tag einer Action hätte fremden Code mit diesem Recht laufen lassen. Alle drei Actions stehen jetzt auf dem vollen Commit-Hash, die Version als Kommentar daneben
+- **Release-Job ohne gespeicherten Token** — `actions/checkout` legt den Schreib-Token nicht mehr in `.git/config` ab, wo die nachfolgenden fremden Actions und der Inno-Setup-Installer ihn lesen könnten. Der Tag-Name kommt per Umgebungsvariable ins ZIP-Skript statt als Ausdruck direkt in den Code. Fehlt eine der beiden Dateien, scheitert das Release, statt ohne sie zu erscheinen
+
+### Fixed
+- **Setup-exe im ZIP doppelt** — das ZIP enthielt neben den Installationsdateien auch den fertigen Installer (`install/Output/TerminalStack-Setup-*.exe`, 2 MB), weil der Build ihn in `install/` ablegt. Das ZIP packt jetzt nur versionierte Dateien (`.github/scripts/build-zip.ps1`) und prüft danach, dass genau diese drin sind
 
 ### Added
 - **Dependabot für die Actions** — `.github/dependabot.yml` schlägt einmal im Monat neue Action-Versionen als Pull Request vor (Hash und Versions-Kommentar zusammen), gesammelt in einem PR. Neue Versionen erst ab 7 Tagen nach Erscheinen. Inno-Setup-Action kommt als eigener PR, weil sie ab v1.3.0 mit Inno Setup 7 baut
+- **PR-Build** — `.github/workflows/pr-build.yml` baut Installer und ZIP für jeden Pull Request, der `.github/` oder `install/` ändert (also auch Dependabot-PRs), ohne etwas zu veröffentlichen. Die Dateien hängen 7 Tage als Artefakt am Lauf. Von Hand startbar über „Run workflow"
 
 ## [0.5.2] — 2026-12-17
 

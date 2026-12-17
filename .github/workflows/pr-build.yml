@@ -1,0 +1,51 @@
+name: PR-Build
+
+# Baut Installer und ZIP wie release.yml, veröffentlicht aber nichts. Prüft PRs,
+# die Workflows, Action-Versionen (Dependabot) oder den Installer ändern. Die
+# gebauten Dateien hängen 7 Tage als Artefakt am Lauf (zum Ausprobieren).
+# Von Hand: Actions → PR-Build → Run workflow (beliebiger Branch).
+on:
+  pull_request:
+    paths:
+      - '.github/**'
+      - 'install/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    # Gleiche Hashes wie in release.yml (Dependabot zieht beide Dateien mit).
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build Installer (Inno Setup)
+        uses: Minionguyjpro/Inno-Setup-Action@ec985ef724d1fb4a05bfbc1a8e49930dc76d2b0c # v1.2.9
+        with:
+          path: install/TerminalStack.iss
+          options: /O+
+
+      - name: Create ZIP
+        shell: pwsh
+        run: ./.github/scripts/build-zip.ps1 -Name "TerminalStack-$($env:GITHUB_SHA.Substring(0, 7)).zip"
+
+      - name: Upload Build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TerminalStack-build-${{ github.run_number }}
+          path: |
+            install/Output/TerminalStack-Setup-*.exe
+            TerminalStack-*.zip
+          if-no-files-found: error
+          retention-days: 7

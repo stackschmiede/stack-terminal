@@ -18,6 +18,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # Token nicht in .git/config ablegen: danach laufen fremde Actions und der
+        # per choco geladene Inno-Setup-Installer. Das Release holt sich den Token
+        # über seinen eigenen Input.
+        with:
+          persist-credentials: false
 
       # v1.2.9 statt v1.3.0: 1.3.0 bevorzugt Inno Setup 7, sobald es auf dem
       # Runner liegt (choco) — Compiler-Wechsel 6 → 7 wäre eine eigene Entscheidung.
@@ -27,16 +32,12 @@ jobs:
           path: install/TerminalStack.iss
           options: /O+
 
+      # Tag über env statt als Ausdruck direkt im Skript: Tag-Namen dürfen $ ( ) ; enthalten
       - name: Create ZIP
         shell: pwsh
-        run: |
-          $tag = "${{ github.ref_name }}"
-          $zipName = "TerminalStack-$tag.zip"
-          $include = @('config', 'install', 'docs', 'README.md', 'CHANGELOG.md', 'LICENSE')
-          $items = $include | Where-Object { Test-Path $_ } | ForEach-Object { Get-Item $_ }
-          Compress-Archive -Path $items -DestinationPath $zipName -Force
-          Write-Output "zip=$zipName" >> $env:GITHUB_OUTPUT
-        id: zip
+        env:
+          TAG: ${{ github.ref_name }}
+        run: ./.github/scripts/build-zip.ps1 -Name "TerminalStack-$($env:TAG).zip"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
@@ -67,5 +68,6 @@ jobs:
           files: |
             install/Output/TerminalStack-Setup-*.exe
             TerminalStack-${{ github.ref_name }}.zip
+          fail_on_unmatched_files: true
           draft: false
           prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'rc') }}
