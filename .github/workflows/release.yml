@@ -22,7 +22,7 @@ jobs:
       # v1.2.9 statt v1.3.0: 1.3.0 bevorzugt Inno Setup 7, sobald es auf dem
       # Runner liegt (choco) — Compiler-Wechsel 6 → 7 wäre eine eigene Entscheidung.
       - name: Build Installer (Inno Setup)
-        uses: Minionguyjpro/Inno-Setup-Action@ec985ef724d1fb4a05bfbc1a8e49930dc76d2b0c # v1.2.9
+        uses: Minionguyjpro/Inno-Setup-Action@36e43b836ce2c78d21787b1f7183caf85c60ba05 # v1.3.0
         with:
           path: install/TerminalStack.iss
           options: /O+
