@@ -78,14 +78,16 @@ local palette_light = {
   danger       = '#8C2E25',
   -- ANSI-mapping light (gruvbox-light-style): alle text-slots dunkel auf hellem bg.
   -- `white` (7) + `bright-white` (15) als FG müssen lesbar sein — nicht hell-cream.
-  -- Nur `bright-black` (8) bleibt mid-warm-grey: dient als bg für claude-input-blocks
-  -- (Kontrast 5.3:1 gegen default fg `#1A1816`) und als very-muted text (3:1 → AA-large).
+  -- `bright-black` (8) = fläche wie `surface`: claude code (theme dark-ansi) malt damit seitenpanel
+  -- (/btw) und user-blöcke als hintergrund, text darauf ist white / bright-white / fg (4.8 / 7.6 / 11:1),
+  -- abstand zum bg 1.24:1 wie im dark-mode. als schriftfarbe kaum sichtbar — nutzt hier keiner
+  -- (gemessen 2026-12-17). vorher #7A6F5C: placeholder im panel 1.6:1, matschiger block.
   ansi = {
     '#26231E', '#8C2E25', '#345146', '#8E5421',
     '#1F4A6E', '#5C3548', '#1F5B4F', '#5A5247',  -- 7 white = warm-grey-dark (text, ~6:1)
   },
   brights = {
-    '#7A6F5C', '#A8362C', '#557366', '#B07840',  -- 8 bright-black = mid-warm-grey (block-bg)
+    '#D9CCAE', '#A8362C', '#557366', '#B07840',  -- 8 bright-black = fläche (= surface, block-bg)
     '#2D6090', '#7A4862', '#2C7868', '#3C3530',  -- 15 bright-white = sehr dunkel (text, ~10:1)
   },
   inactive_hsb     = { saturation = 0.96, brightness = 0.97 },
