@@ -2,6 +2,11 @@
 
 Alle relevanten Änderungen werden hier dokumentiert. Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung folgt [SemVer](https://semver.org/lang/de/).
 
+## [Unreleased]
+
+### Changed
+- **Release-Workflow auf Node 24** — GitHub stellt Actions mit Node 20 ein. `actions/checkout` v4 → v7, `softprops/action-gh-release` v2 → v3, `Minionguyjpro/Inno-Setup-Action` v1.2.5 → v1.2.9. Der Installer wird weiter mit Inno Setup 6 gebaut
+
 ## [0.5.2] — 2026-12-17
 
 ### Fixed
