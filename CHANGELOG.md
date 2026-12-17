@@ -2,7 +2,7 @@
 
 Alle relevanten Änderungen werden hier dokumentiert. Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung folgt [SemVer](https://semver.org/lang/de/).
 
-## [Unreleased]
+## [0.5.2] — 2026-12-17
 
 ### Fixed
 - **Seitenpanel von Claude Code im Light-Mode matschig** — Claude Code (Theme `dark-ansi`) malt das Panel für Nebenfragen (`/btw`) und User-Blöcke mit ANSI „bright-black" als Hintergrund. Im Light-Mode war das ein mittleres Braungrau (`#7A6F5C`), Hinweistext darauf hatte 1,6:1 Kontrast. Jetzt ist es der Flächenton der inaktiven Tabs (`#D9CCAE`): Text im Panel 4,8:1 bis 11:1, Abstand zum Hintergrund wie im Dark-Mode. Programme, die bright-black als Schriftfarbe nutzen, zeigen diese Schrift im Light-Mode jetzt nur noch sehr blass
